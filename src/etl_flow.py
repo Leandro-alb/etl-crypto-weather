@@ -1,17 +1,14 @@
 from __future__ import annotations
 
-import json
-
 import pandas as pd
 from prefect import flow, task
-from sqlalchemy.dialects.postgresql import JSONB
 
 try:
     from .api_clients import fetch_crypto_market, fetch_weather
-    from .database import get_engine, healthcheck
+    from .database import healthcheck, write_dataframe
 except ImportError:
     from api_clients import fetch_crypto_market, fetch_weather
-    from database import get_engine, healthcheck
+    from database import healthcheck, write_dataframe
 
 
 @task
@@ -26,19 +23,7 @@ def extract_weather_data() -> pd.DataFrame:
 
 @task
 def load_dataframe(df: pd.DataFrame, table_name: str) -> int:
-    load_df = df.copy()
-    if "payload" in load_df.columns:
-        load_df["payload"] = load_df["payload"].apply(json.dumps)
-    with get_engine().begin() as conn:
-        load_df.to_sql(
-            table_name,
-            conn,
-            schema="raw",
-            if_exists="append",
-            index=False,
-            dtype={"payload": JSONB},
-        )
-    return len(load_df)
+    return write_dataframe(df, table_name)
 
 
 @task

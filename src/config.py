@@ -29,6 +29,8 @@ class Settings:
         item.strip() for item in os.getenv("COIN_IDS", "bitcoin,ethereum,solana").split(",") if item.strip()
     )
     vs_currency: str = os.getenv("VS_CURRENCY", "usd")
+    history_days: int = int(os.getenv("HISTORY_DAYS", "180"))
+    coingecko_demo_api_key: str = os.getenv("COINGECKO_DEMO_API_KEY", "")
     city_config_raw: str = os.getenv(
         "CITY_CONFIG",
         "Berlin:52.52:13.41;Paris:48.8566:2.3522;London:51.5072:-0.1276",

@@ -111,7 +111,7 @@
     "list": []
   },
   "time": {
-    "from": "now-30d",
+    "from": "now-180d",
     "to": "now"
   },
   "title": "Market Weather Overview",
