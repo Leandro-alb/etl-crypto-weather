@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 .env
 .install.log
+profiles/.user.yml
 target/
 dbt_packages/
 logs/
