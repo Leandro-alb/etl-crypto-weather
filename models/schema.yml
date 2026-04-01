@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_crypto_market
+    columns:
+      - name: snapshot_date
+        tests: [not_null]
+      - name: coin_id
+        tests: [not_null]
+
+  - name: stg_weather
+    columns:
+      - name: snapshot_date
+        tests: [not_null]
+      - name: city
+        tests: [not_null]
+
+  - name: fct_daily_market_weather
+    columns:
+      - name: snapshot_date
+        tests: [not_null, unique]

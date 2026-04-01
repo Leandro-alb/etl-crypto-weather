@@ -1,0 +1,20 @@
+name: "etl_crypto_weather"
+version: "1.0.0"
+config-version: 2
+
+profile: "etl_crypto_weather"
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  etl_crypto_weather:
+    staging:
+      +materialized: view
+      +schema: mart
+    marts:
+      +materialized: table
+      +schema: mart
