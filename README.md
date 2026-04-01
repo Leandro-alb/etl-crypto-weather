@@ -41,3 +41,11 @@ Das lädt echte historische Binance-Tageskurse fuer BTC/ETH/SOL und Open-Meteo-W
 - URL: `http://localhost:3000`
 - User: `admin`
 - Passwort: `admin`
+- Default-Ansicht: `http://localhost:3000/d/market-weather-overview/market-weather-overview?orgId=1&from=now-180d&to=now`
+
+## Dashboard Highlights
+
+- KPI-Karten fuer Bitcoin Last Close, 30D Return, 30D BTC/Temperatur-Korrelation und Latest Combined Volume
+- Preis-Chart fuer BTC, ETH und SOL ueber 180 Tage
+- Relative Performance mit Startindex `100`
+- Separater Volumen-Chart und kombinierter Weather-Chart fuer Temperatur, gefuehlte Temperatur und Niederschlag
